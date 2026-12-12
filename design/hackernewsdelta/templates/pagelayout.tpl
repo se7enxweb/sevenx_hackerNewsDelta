@@ -35,9 +35,9 @@
 
   {include uri='design:page_head.tpl'}
   <!-- google fonts  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  {* Inter, served with the design (stylesheets/fonts/inter, SIL Open Font License, @font-face with font-display: swap in
+     main.css), no request to Google; the Latin part is preloaded so the text does not wait for the stylesheet *}
+  <link rel="preload" href={"stylesheets/fonts/inter/inter-latin-var.woff2"|ezdesign} as="font" type="font/woff2" crossorigin>
   {*<!-- splide -->
     <link rel="stylesheet" href={"javascript/splide/css/splide.min.css"|ezdesign()} >*}
   <!-- custom styles -->
