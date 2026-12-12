@@ -25,7 +25,7 @@
         <h3>Menu</h3>
       </li>
 {*
-      <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+      <li><a href={"/all/upcoming"|ezurl}>new</a></li>
       <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
       <li><a href="/c">c</a></li>
       <li><a href="/show">show</a></li>
@@ -64,21 +64,21 @@
 *}
       </ul>
       {* <ul>
-        <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+        <li><a href={"/all/upcoming"|ezurl}>new</a></li>
         <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
         <li><a href="/c">c</a></li>
         <li><a href="/show">show</a></li>
         <li><a href="/ask">ask</a></li>
         <li><a href="/comments">comments</a></li>
         <li><a href={"/c/jobs"|ezurl}>jobs</a></li>
-        <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+        <li><a href={"/all/upcoming"|ezurl}>new</a></li>
         <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
         <li><a href="/c">c</a></li>
         <li><a href="/show">show</a></li>
         <li><a href="/ask">ask</a></li>
         <li><a href="/comments">comments</a></li>
         <li><a href={"/c/jobs"|ezurl}>jobs</a></li>
-        <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+        <li><a href={"/all/upcoming"|ezurl}>new</a></li>
         <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
         <li><a href="/c">c</a></li>
         <li><a href="/show">show</a></li>

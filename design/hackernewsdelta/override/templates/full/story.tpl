@@ -66,10 +66,35 @@
     </div>
 {/section}
 
+{* Prevent duplicate display: only show body if it differs from intro *}
 {if $node.data_map.body.content.is_empty|not}
-    <div class="attribute-long">
-        {attribute_view_gui attribute=$node.data_map.body}
-    </div>
+    {def $intro_text=''
+         $body_text=''}
+    
+    {* Extract text content from intro if it exists *}
+    {if $node.data_map.intro.content.is_empty|not}
+        {if $node.data_map.intro.content.output.output_text}
+            {set $intro_text=$node.data_map.intro.content.output.output_text|strip_tags|trim|wash}
+        {else}
+            {set $intro_text=$node.data_map.intro.content|strip_tags|trim|wash}
+        {/if}
+    {/if}
+    
+    {* Extract text content from body *}
+    {if $node.data_map.body.content.output.output_text}
+        {set $body_text=$node.data_map.body.content.output.output_text|strip_tags|trim|wash}
+    {else}
+        {set $body_text=$node.data_map.body.content|strip_tags|trim|wash}
+    {/if}
+    
+    {* Only display body if it's different from intro *}
+    {if ne($intro_text, $body_text)}
+        <div class="attribute-long">
+            {attribute_view_gui attribute=$node.data_map.body}
+        </div>
+    {/if}
+    
+    {undef $intro_text $body_text}
 {/if}
 
 {*if eq( ezini( 'article', 'SummaryInFullView', 'content.ini' ), 'enabled' )}
@@ -100,6 +125,10 @@
         id="report">Moderation</a>
     {attribute_view_gui attribute=$node.data_map.moderation slim=true()}
     <form method="post" action={"contextual/action"|ezurl} name="diggs{$node.node_id}" id="diggs{$node.node_id}">
+        <input type="hidden" name="ContentNodeID" value="{$node.node_id}" />
+        <input type="hidden" name="ContentObjectID" value="{$node.object.id}" />
+        <input type="hidden" name="ViewMode" value="full" />
+        <input type="hidden" name="collection_redirect" value="{$node.url_alias|ezurl('no')}" />
 
         <input class="button" type="submit" style="display:none;" id="ActionCollectInformationModeration"
             name="ActionCollectInformation" value="{"Moderate Post"|i18n("design/ezwebin/full/poll")}" />

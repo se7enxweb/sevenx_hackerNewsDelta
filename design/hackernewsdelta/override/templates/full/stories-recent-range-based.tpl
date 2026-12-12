@@ -176,7 +176,7 @@ $children_count|attribute(show,1) *}
 	     <a href={concat($node.url_alias,'/(dir)/1')|ezurl}>down</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>up</a>
 	  *}
 	  {*
-	          <a href={concat($node.url_alias,'/(dir)/1')|ezurl}>upcoming</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>top</a></div> *}
+	          <a href={concat('/all/upcoming')|ezurl}>upcoming</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>top</a></div> *}
 
 	  {include name=navigator
               uri='design:navigator/google.tpl'
@@ -261,7 +261,7 @@ $children_count|attribute(show,1) *}
     </div>
     
     <div class="notice-more">
-     Looking for more? Try submitting a new story to digg's <a href="{if $node.depth|lt(2)}https://{ezsys( 'hostname' )}/submit{else}https://{ezsys( 'hostname' )}/c#select-a-category-first{/if}">categories</a> section which will apear in the <a href="/all/(dir)/1">upcoming</a> section for voting to begin!
+     Looking for more? Try submitting a new story to digg's <a href="{if $node.depth|lt(2)}https://{ezsys( 'hostname' )}/submit{else}https://{ezsys( 'hostname' )}/c#select-a-category-first{/if}">categories</a> section which will apear in the <a href="/all/upcoming">upcoming</a> section for voting to begin!
     </div>
 
 {*

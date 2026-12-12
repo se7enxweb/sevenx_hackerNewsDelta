@@ -24,7 +24,7 @@
       <li class="nav-title">
         <h3>Menu</h3>
       </li>
-      <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+      <li><a href={"/all/upcoming"|ezurl}>new</a></li>
       <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
       <li><a href="/c">c</a></li>
       <li><a href="/show">show</a></li>
@@ -43,18 +43,18 @@
           {/if}
           <input type="submit" name="NewButton" value="Submit" id="btn-submit" style="display: none;" />
           <a style="display: none;"
-            href="{if $current_node.depth|lt(2)}https://hackernews.portfolio.se7enx.com/submit{else}https://hackernews.portfolio.se7enx.com/c#select-a-category-first{/if}"
+            href="{if $current_node.depth|lt(2)}https://hackernews.portfolio.se7enx.com/submit{else}https://{ezsys( 'hostname' )}/c#select-a-category-first{/if}"
             role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"
-              {else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://hackernews.portfolio.se7enx.com/c#select-a-category-first';{/if}"
+              {else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://{ezsys( 'hostname' )}/c#select-a-category-first';{/if}"
             {/if}></a>
         </form>
         <a {if eq( $ui_context, 'browse' )} href=
           {concat("content/browse/", $item.node_id)|ezurl} 
         {else}
-            href="{if $current_node.depth|lt(2)}https://hackernews.portfolio.se7enx.com/submit{else}https://hackernews.portfolio.se7enx.com/c#select-a-category-first{/if}"
+            href="{if $current_node.depth|lt(2)}https://hackernews.portfolio.se7enx.com/submit{else}https://{ezsys( 'hostname' )}/c#select-a-category-first{/if}"
             {if and( is_set( $item.data_map.open_in_new_window ), $item.data_map.open_in_new_window.data_int )}
               target="_blank" {/if} {/if} {if $pagedata.is_edit} onclick="return false;" {else}
-              onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://hackernews.portfolio.se7enx.com/c#select-a-category-first';{/if}"
+              onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://{ezsys( 'hostname' )}/c#select-a-category-first';{/if}"
               {/if} title="{$item.data_map.location.data_text|wash}" {if $item_class}class="dropdown-link dropdown-folder"
             {/if} rel={$item.url_alias|ezurl}>
             submit
@@ -62,21 +62,21 @@
         </li>
       </ul>
       {* <ul>
-        <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+        <li><a href={"/all/upcoming"|ezurl}>new</a></li>
         <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
         <li><a href="/c">c</a></li>
         <li><a href="/show">show</a></li>
         <li><a href="/ask">ask</a></li>
         <li><a href="/comments">comments</a></li>
         <li><a href={"/c/jobs"|ezurl}>jobs</a></li>
-        <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+        <li><a href={"/all/upcoming"|ezurl}>new</a></li>
         <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
         <li><a href="/c">c</a></li>
         <li><a href="/show">show</a></li>
         <li><a href="/ask">ask</a></li>
         <li><a href="/comments">comments</a></li>
         <li><a href={"/c/jobs"|ezurl}>jobs</a></li>
-        <li><a href={"/all/(dir)/1"|ezurl}>new</a></li>
+        <li><a href={"/all/upcoming"|ezurl}>new</a></li>
         <li><a href={"/all/(dir)/0"|ezurl}>past</a></li>
         <li><a href="/c">c</a></li>
         <li><a href="/show">show</a></li>
@@ -84,7 +84,7 @@
         <li><a href="/comments">comments</a></li>
         <li><a href={"/c/jobs"|ezurl}>jobs</a></li>
       </ul> *}
-      {include uri='design:page_footer.tpl'}
+      {include uri='design:page_footer.tpl' quote=false()}
     </div>
     <ul class="nav-right">
       <li>

@@ -1,4 +1,7 @@
 {def $startyear=2025}
+{if $quote|eq( true() )}
+    {include uri="design:parts/quotes.tpl"}
+{/if}
 
 <footer class="footer-main">
   <div class="footer-top">
@@ -119,7 +122,7 @@ language code: {$language}
 <ul>
 <li><a href="/">home</a></li>
 <li><a href="/about">about digg</a></li>
-<li><a href="/all/(dir)/1">digg for stories</a></li>
+<li><a href="/all/upcoming">digg for stories</a></li>
 <li><a onclick="{if $current_node.depth|lt(2)}document.getElementById('btn-submit').click(); return false;{else}{/if}" href="{if $current_node.depth|lt(2)}https://{$current_node.depth}{ezsys( 'hostname' )}/submit{else}https://{ezsys( 'hostname' )}/c#select-a-category-first{/if}">submit a link</a>
 </li>
 <li><a href="/contact">contact us</a></li>

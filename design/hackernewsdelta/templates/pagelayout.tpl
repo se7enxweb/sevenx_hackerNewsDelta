@@ -160,7 +160,7 @@
   <!-- Columns area: END -->
 
   <!-- Footer area: START -->
-  {include uri='design:page_footer.tpl'}
+  {include uri='design:page_footer.tpl' quote=true()}
   {*include uri="design:page_footer_secondary.tpl"*}
   <!-- Scroll To Top::Start -->
   <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">

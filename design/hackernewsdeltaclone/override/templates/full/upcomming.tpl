@@ -137,7 +137,7 @@
                     <h2 class="section-title alt">
                       Direction:
                       {*<a href={concat($node.url_alias,'/(dir)/1')|ezurl}>down</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>up</a>*}<a
-                        style="text-decoration: underline;" href={concat($node.url_alias,'/(dir)/1')|ezurl}
+                        style="text-decoration: underline;" href={concat('/all/upcoming')|ezurl}
                         class="link">upcoming</a> and
                       <a style="text-decoration: underline;" href={concat($node.url_alias,'/(dir)/0')|ezurl}>top</a> or go
                       back to read the <a class="link" href={"/"|ezurl()}>home page</a>
@@ -226,7 +226,7 @@
 
                 <div class="notice-more" style="padding-top: 1rem;">
                   Looking for more? Try submitting a new story to Hacker News Delta's <a href="/c">categories</a> section
-                which will apear in the <a href="/all/(dir)/1">upcoming</a> section for voting to begin!
+                which will apear in the <a href="/all/upcoming">upcoming</a> section for voting to begin!
               </div>
 
               {*

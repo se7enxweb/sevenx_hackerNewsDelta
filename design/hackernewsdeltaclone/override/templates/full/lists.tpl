@@ -136,7 +136,7 @@
 		  *}
                   <tr>
                     <th style="width: 10rem">
-                      <a href="/all/(dir)/1" class="link">shownew</a>
+                      <a href="/all/upcoming" class="link">shownew</a>
                     </th>
                     <td>New submissions from the last 24 hours</td>
                   </tr>

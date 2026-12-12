@@ -223,7 +223,7 @@
 
                 <div class="notice-more" style="padding-top: 1rem;">
                   Looking for more? Try submitting a new story to Hacker News Delta's <a href="/c">categories</a> section
-                which will apear in the <a href="/all/(dir)/1">upcoming</a> section for voting to begin!
+                which will apear in the <a href="/all/upcoming">upcoming</a> section for voting to begin!
               </div>
 
               {*

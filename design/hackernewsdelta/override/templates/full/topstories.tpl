@@ -185,7 +185,7 @@
 	     <a href={concat($node.url_alias,'/(dir)/1')|ezurl}>down</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>up</a>
 	  *}
                 {*
-	          <a href={concat($node.url_alias,'/(dir)/1')|ezurl}>upcoming</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>top</a></div> *}
+	          <a href={concat('/all/upcoming')|ezurl}>upcoming</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>top</a></div> *}
 
                 {include name=navigator
                   uri='design:navigator/google.tpl'
@@ -276,7 +276,7 @@
                 Looking for more? Try submitting a new story to Hacker News Delta's <a
                 href="{if $node.depth|lt(2)}https://{ezsys( 'hostname' )}{else}https://{ezsys( 'hostname' )}/c#select-a-category-first{/if}"
                 style="text-decoration: underline;">categories</a> section which will apear in the <a
-                href="/all/(dir)/1" style="text-decoration: underline;">upcoming</a> section for voting to begin!
+                href="/all/upcoming" style="text-decoration: underline;">upcoming</a> section for voting to begin!
             </div>
 
             {*
