@@ -3,12 +3,16 @@
  * Displays a randomly selected Slashdot footer fortune quote.
  * Styled to match the Slashdot footer fortune display.
  *}
-{def $quote_node_id = ezini( 'SlashdotQuoteSettings', 'QuoteNodeID', 'project.ini' )}
-{def $quote_total   = fetch( 'content', 'list_count', hash(
+{* the quotes folder is a site setting (project.ini [SlashdotQuoteSettings] QuoteNodeID); without it nothing is shown *}
+{def $quote_node_id = cond( ezini_hasvariable( 'SlashdotQuoteSettings', 'QuoteNodeID', 'project.ini' ), ezini( 'SlashdotQuoteSettings', 'QuoteNodeID', 'project.ini' ), 0 )|int}
+{def $quote_total   = 0}
+{if $quote_node_id|gt( 0 )}
+{set $quote_total   = fetch( 'content', 'list_count', hash(
     'parent_node_id', $quote_node_id,
     'class_identifier', 'slash_quote',
     'depth', 1
 ))}
+{/if}
 {if $quote_total|gt( 0 )}
     {def $quote_offset  = rand( 0, $quote_total|sub( 1 ) )}
     {def $quote_results = fetch( 'content', 'list', hash(
