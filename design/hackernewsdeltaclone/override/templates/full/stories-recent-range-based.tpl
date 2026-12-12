@@ -180,7 +180,7 @@ $children_count|attribute(show,1) *}
 
 	  {include name=navigator
               uri='design:navigator/google.tpl'
-              page_uri="https://{ezsys( 'hostname' )}"
+              page_uri=$node.url_alias
               item_count=$children_count|sum(-3)
               view_parameters=$view_parameters
               item_limit=$page_limit_navigator}
@@ -273,7 +273,7 @@ $children_count|attribute(show,1) *}
 *}
      {include name=navigator
               uri='design:navigator/google.tpl'
-              page_uri="https://{ezsys( 'hostname' )}"
+              page_uri=$node.url_alias
               item_count=$children_count|sum(-3)
               view_parameters=$view_parameters
               item_limit=$page_limit_navigator}
